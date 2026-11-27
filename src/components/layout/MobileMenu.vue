@@ -62,8 +62,17 @@ onBeforeUnmount(() => {
           <RouterLink :to="{ name: 'home', params: { locale } }" :aria-label="t('a11y.home')" @click="isOpen = false">
             <img src="/brand/tlp-logo-primary-black.svg" alt="" width="120" height="40" class="h-10 w-30" />
           </RouterLink>
-          <button ref="closeButton" type="button" class="nav-link" @click="isOpen = false">
-            {{ t('a11y.close') }}
+          <button
+            ref="closeButton"
+            type="button"
+            class="-mr-2.5 flex size-11 items-center justify-center transition-opacity hover:opacity-60"
+            :aria-label="t('a11y.close')"
+            @click="isOpen = false"
+          >
+            <span class="relative size-6" aria-hidden="true">
+              <span class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rotate-45 bg-black" />
+              <span class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 -rotate-45 bg-black" />
+            </span>
           </button>
         </div>
 

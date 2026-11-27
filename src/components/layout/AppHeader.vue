@@ -127,17 +127,21 @@ onBeforeUnmount(() => {
         </ul>
       </nav>
 
-      <div class="flex items-center gap-6 justify-self-end">
+      <!-- col-start-3 keeps this group on the right when the nav column is hidden below lg. -->
+      <div class="col-start-3 flex items-center gap-6 justify-self-end">
         <LanguageSwitcher class="hidden lg:flex" />
         <button
           type="button"
-          class="nav-link lg:hidden"
+          class="-mr-2.5 flex size-11 items-center justify-center transition-opacity hover:opacity-60 lg:hidden"
           :aria-label="t('a11y.openMenu')"
           aria-haspopup="dialog"
           :aria-expanded="mobileOpen"
           @click="mobileOpen = true"
         >
-          {{ t('nav.menu') }}
+          <span class="flex w-6 flex-col gap-[7px]" aria-hidden="true">
+            <span class="h-0.5 bg-black" />
+            <span class="h-0.5 bg-black" />
+          </span>
         </button>
       </div>
     </div>

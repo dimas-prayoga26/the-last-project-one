@@ -64,7 +64,7 @@ onBeforeUnmount(() => window.clearTimeout(timer))
         tabindex="-1"
         aria-hidden="true"
       >
-        <AppImage :media="current.cover" :alt="current.title" eager class="size-full" />
+        <AppImage :media="current.cover" :alt="current.title" mobile-variant="portrait" eager class="size-full" />
       </RouterLink>
     </TransitionGroup>
 
